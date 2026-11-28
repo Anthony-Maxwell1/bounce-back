@@ -1,9 +1,9 @@
 extends Sprite3D
 
-@export var z_step_size: float = 5
+#@export var z_step_size: float = 5
 @export var launch_angle: float = 50
 @export var gravity: float = 4
-@export var bounce_air_time: float = 1.5
+#@export var bounce_air_time: float = 1.5
 @export var smooth_speed: float = 12.0
 @onready var platform_template = $"../PlatformTemplate"
 
@@ -14,7 +14,12 @@ extends Sprite3D
 # (0 - 0) / 0 = ...
 # launch speed * sin(launch angle) - 1/2 * gravity * time = 0
 # launch speed = (1/2 * gravity * time) / sin(launch angle)
-var launch_speed: float = gravity * bounce_air_time / 2 / sin(deg_to_rad(launch_angle))
+#var launch_speed: float = gravity * bounce_air_time / 2 / sin(deg_to_rad(launch_angle))
+
+var seconds_per_beat: float
+var z_velocity: float
+var bounce_air_time: float
+var launch_speed: float
 
 var time_in_bounce: float = 0.0
 var starting_y: float = 0.0
@@ -30,40 +35,69 @@ var running: bool = true
 @onready var right_texture = load('res://assets/temp/daven-right-half.png')
 @onready var left_texture = load('res://assets/temp/daven-left-half.png')
 @onready var full_texture = load('res://assets/temp/daven.png')
+@onready var audio: AudioStreamPlayer = $"../AudioStreamPlayer"
 
 func _ready() -> void:
+	seconds_per_beat = 60.0 / platform_template.bpm
+	z_velocity = platform_template.z_speed_per_beat / seconds_per_beat
+	
+	bounce_air_time = platform_template.level[0]["beats"] * seconds_per_beat
+	launch_speed = (gravity * bounce_air_time) / (2.0 * sin(deg_to_rad(launch_angle)))
+	
 	split = duplicate()
 	split.set_script(null)
-	split.texture = texture
+	split.texture = right_texture
 	split.visible = false
 	split.get_children()[0].queue_free()
 	get_parent().add_child.call_deferred(split)
 	target_x = position.x
-	pass
 
 func _process(delta: float) -> void:
+	if not running: return
+	
 	time_in_bounce += delta
-	if time_in_bounce >= bounce_air_time and running:
+	#if time_in_bounce >= bounce_air_time:
+		#bounces += 1
+		#if bounces >= platform_template.level.size():
+			#print("win")
+			#running = false
+			#return
+		#if platform_template.level[bounces]["lanes"][platform] == 0:
+			#running = false
+			#print("lose")
+		#for i in platform_template.level[bounces]["lanes"].size():
+			#if platform_template.level[bounces]["lanes"][i] == 1:
+				#if not (platform == i or platform_split == i):
+					#print("lose")
+					#running = false
+	if time_in_bounce >= bounce_air_time:
+		time_in_bounce -= bounce_air_time
 		bounces += 1
 		if bounces >= platform_template.level.size():
-			print("win")
+			print("wins")
 			running = false
 			return
-		if platform_template.level[bounces][platform] == 0:
-			running = false
-			print("lose")
-		else:
-			time_in_bounce -= bounce_air_time
 		
-		for i in platform_template.level[bounces].size():
-			if platform_template.level[bounces][i] == 1:
-				if not (platform == i or platform_split == i):
+		for i in platform_template.level[bounces]["lanes"].size():
+			if platform_template.level[bounces]["lanes"][i] == 1:
+				if platform != i and platform_split != i:
 					print("lose")
 					running = false
+					audio.die()
+					return
+			else:
+				if platform == i or (platform_split == i and split.visible):
+					print("lose")
+					running = false
+					audio.die()
+					return
+		if bounces + 1 < platform_template.level.size():
+			bounce_air_time = platform_template.level[bounces + 1]["beats"] * seconds_per_beat
+			launch_speed = (gravity * bounce_air_time) / (2.0 * sin(deg_to_rad(launch_angle)))
 	position.y = starting_y + (launch_speed * sin(deg_to_rad(launch_angle)) * time_in_bounce) - (0.5 * gravity * time_in_bounce * time_in_bounce)
-	position.z -= (z_step_size / bounce_air_time) * delta
+	position.z -= z_velocity * delta
 	split.position.y = starting_y + (launch_speed * sin(deg_to_rad(launch_angle)) * time_in_bounce) - (0.5 * gravity * time_in_bounce * time_in_bounce)
-	split.position.z -= (z_step_size / bounce_air_time) * delta
+	split.position.z -= z_velocity * delta
 
 func _physics_process(delta: float) -> void:
 	position.x = lerp(position.x, target_x, 1.0 - exp(-smooth_speed * delta))
@@ -88,6 +122,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			split_target_x = target_x
 			split.position.x = position.x
 			platform_split = platform
+		print(platform_split)
 		split.visible = true
 		texture = left_texture
 	elif event.is_action_pressed("join"):

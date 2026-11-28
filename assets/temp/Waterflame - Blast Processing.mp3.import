@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dubsfgux5dgyb"
+path="res://.godot/imported/Waterflame - Blast Processing.mp3-7e112ffab1d89f9c6cc3381f4e091121.mp3str"
+
+[deps]
+
+source_file="res://assets/temp/Waterflame - Blast Processing.mp3"
+dest_files=["res://.godot/imported/Waterflame - Blast Processing.mp3-7e112ffab1d89f9c6cc3381f4e091121.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
