@@ -1,25 +1,23 @@
 [gd_scene format=3 uid="uid://cuntb3d3fg81j"]
 
 [ext_resource type="Script" uid="uid://uliaaknsqxpu" path="res://platform_generator.gd" id="1_a202f"]
+[ext_resource type="Texture2D" uid="uid://hfq464r834r2" path="res://assets/temp/daven.png" id="2_a0tk4"]
 [ext_resource type="Script" uid="uid://cueawk8ttwffp" path="res://player.gd" id="2_noarx"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_ux731"]
 size = Vector3(2, 0.5, 1)
 
-[sub_resource type="SphereMesh" id="SphereMesh_ux731"]
-radius = 0.25
-height = 0.5
-
 [node name="Node3D" type="Node3D" unique_id=1360395129]
 
 [node name="PlatformTemplate" type="MeshInstance3D" parent="." unique_id=1960007251]
-transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, -5, 0, -5)
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, -5, -0.5, -5)
 mesh = SubResource("PrismMesh_ux731")
 script = ExtResource("1_a202f")
 
-[node name="player" type="MeshInstance3D" parent="." unique_id=610048404]
-mesh = SubResource("SphereMesh_ux731")
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=690519788]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 1, 0, 0.22, 0)
+texture = ExtResource("2_a0tk4")
 script = ExtResource("2_noarx")
 
-[node name="Camera3D" type="Camera3D" parent="player" unique_id=536266715]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 5)
+[node name="Camera3D" type="Camera3D" parent="Sprite3D" unique_id=536266715]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 1, 0, 24.24, 5)

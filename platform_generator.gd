@@ -3,7 +3,7 @@ extends MeshInstance3D
 @export var level: Array[Array] = [[0,0,1,0,0],
 					 [1,0,0,0,0],
 					 [0,0,0,1,0],
-					 [0,1,0,0,0]]
+					 [0,1,0,1,0]]
 
 @export var platforms_per_step: float = 5
 @export var z_step_size: float = 5
