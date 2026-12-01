@@ -7,7 +7,10 @@
 [ext_resource type="Script" uid="uid://be8dbur5n65iw" path="res://audio_player.gd" id="5_jka67"]
 [ext_resource type="AudioStream" uid="uid://3uhtddv2o2vn" path="res://assets/temp/geometry-dash-death-sound-effect.mp3" id="6_i5arm"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5arm"]
+
 [sub_resource type="PrismMesh" id="PrismMesh_ux731"]
+material = SubResource("StandardMaterial3D_i5arm")
 size = Vector3(2, 0.5, 1)
 
 [node name="Node3D" type="Node3D" unique_id=1360395129]

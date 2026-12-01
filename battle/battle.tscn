@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d3leej3ib604f"]
+
+[ext_resource type="Script" uid="uid://uliaaknsqxpu" path="res://platform_generator.gd" id="1_l1kiu"]
+[ext_resource type="Texture2D" uid="uid://hfq464r834r2" path="res://assets/temp/daven.png" id="2_7fucf"]
+[ext_resource type="Script" uid="uid://cueawk8ttwffp" path="res://player.gd" id="3_7fucf"]
+[ext_resource type="AudioStream" uid="uid://dubsfgux5dgyb" path="res://assets/temp/Waterflame - Blast Processing.mp3" id="4_rxlun"]
+[ext_resource type="Script" uid="uid://be8dbur5n65iw" path="res://audio_player.gd" id="5_vlrs1"]
+[ext_resource type="AudioStream" uid="uid://3uhtddv2o2vn" path="res://assets/temp/geometry-dash-death-sound-effect.mp3" id="6_hvjow"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_ux731"]
+size = Vector3(2, 0.5, 1)
+
+[node name="Node3D" type="Node3D" unique_id=1360395129]
+
+[node name="PlatformTemplate" type="MeshInstance3D" parent="." unique_id=1960007251]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, -5, -0.5, 0)
+mesh = SubResource("PrismMesh_ux731")
+script = ExtResource("1_l1kiu")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=690519788]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 1, 0, 0.22, 0)
+texture = ExtResource("2_7fucf")
+script = ExtResource("3_7fucf")
+
+[node name="Camera3D" type="Camera3D" parent="Sprite3D" unique_id=536266715]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 1, 0, 17.115538, 5.9477453)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=929614796]
+stream = ExtResource("4_rxlun")
+script = ExtResource("5_vlrs1")
+die_sfx = ExtResource("6_hvjow")
